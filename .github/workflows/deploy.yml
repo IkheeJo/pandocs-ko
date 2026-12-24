@@ -1,0 +1,54 @@
+name: 사이트 빌드 및 GitHub Pages 배포
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["README.md", "LICENSE"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MDBOOK_VERSION: 0.5.4
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+      - name: mdBook 설치
+        uses: taiki-e/install-action@v2
+        with:
+          tool: mdbook@${{ env.MDBOOK_VERSION }}
+      - name: Python 의존성 설치
+        run: pip install -r requirements.txt --break-system-packages
+      - name: 한글 글꼴 설치 (PDF용)
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: 빌드
+        env:
+          MDBOOK_BUILD__CREATE_MISSING: "false"
+        run: mdbook build
+      - name: PDF 생성
+        run: tools/gen_pdf.sh
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/pandocs/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

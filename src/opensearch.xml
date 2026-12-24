@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>Pan Docs 한국어</ShortName>
+  <Description>게임보이 기술 문서 Pan Docs 한국어판 검색</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="196" height="196" type="image/png">https://ikheejo.github.io/pandocs-ko/favicon.png</Image>
+  <Url type="text/html" method="get" template="https://ikheejo.github.io/pandocs-ko/?search={searchTerms}"/>
+  <Url type="application/opensearchdescription+xml" rel="self" template="https://ikheejo.github.io/pandocs-ko/opensearch.xml"/>
+  <moz:SearchForm>https://ikheejo.github.io/pandocs-ko/</moz:SearchForm>
+</OpenSearchDescription>
